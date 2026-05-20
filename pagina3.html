@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolutor Condicional | Fatima</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+
+        body{
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .bg-gradient-custom{
+            background: radial-gradient(circle at top, #581c87 0%, #020617 100%);
+        }
+
+        input:focus,
+        select:focus{
+            border-color: #a855f7 !important;
+            box-shadow: 0 0 15px rgba(168,85,247,.4);
+        }
+
+        .animacion{
+            animation: aparecer .5s ease;
+        }
+
+        @keyframes aparecer{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body class="bg-gradient-custom text-white min-h-screen flex flex-col items-center">
+
+<header class="w-full max-w-5xl border-2 border-purple-500 bg-slate-950/80 mt-10 p-5 text-center rounded-t-3xl backdrop-blur-sm shadow-2xl">
+
+    <h1 class="text-4xl font-black tracking-tighter">
+        RESOLUTOR <span class="text-purple-500">CONDICIONAL</span>
+    </h1>
+
+</header>
+
+<main class="w-full max-w-5xl bg-slate-900/90 border-x-2 border-b-2 border-purple-900/50 rounded-b-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] mb-10">
+
+    <nav class="bg-slate-950/60 p-5 border-b border-purple-900/40 flex justify-between items-center">
+
+        <span class="uppercase text-xs tracking-[4px] text-purple-300/50 font-bold">
+            Problemas 3.1 - 3.13
+        </span>
+
+        <div class="bg-purple-600 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg shadow-purple-700/40">
+            <i class="fas fa-code text-xl"></i>
+        </div>
+
+    </nav>
+
+    <div class="p-10">
+
+        <label class="block mb-3 text-purple-400 font-bold">
+            Selecciona un problema:
+        </label>
+
+        <select id="selector"
+        onchange="mostrarProblema()"
+        class="w-full p-4 bg-slate-950 border-2 border-purple-900/50 rounded-2xl outline-none font-semibold">
+
+            <option value="0">--- Selecciona ---</option>
+
+            <option value="3.1">3.1 Puede votar</option>
+            <option value="3.2">3.2 Sueldo semanal</option>
+            <option value="3.3">3.3 Regalo 14 febrero</option>
+            <option value="3.4">3.4 Estacionamiento</option>
+            <option value="3.5">3.5 Persona menor</option>
+            <option value="3.6">3.6 Descuento artículo</option>
+            <option value="3.7">3.7 Becas</option>
+            <option value="3.8">3.8 Bono trabajadores</option>
+            <option value="3.9">3.9 Póliza seguros</option>
+            <option value="3.10">3.10 Vacaciones</option>
+            <option value="3.11">3.11 Bono antigüedad</option>
+            <option value="3.12">3.12 Horas extras</option>
+            <option value="3.13">3.13 Viaje escolar</option>
+
+        </select>
+
+        <div class="my-8 h-[2px] bg-gradient-to-r from-transparent via-purple-500 to-transparent"></div>
+
+        <div id="pantalla"
+        class="bg-slate-950/30 border border-purple-900/30 rounded-3xl p-8 min-h-[350px] animacion">
+
+            <div class="text-center">
+
+                <div class="inline-block bg-purple-900/20 p-5 rounded-full mb-5">
+                    <i class="fas fa-laptop-code text-5xl text-purple-500 animate-pulse"></i>
+                </div>
+
+                <p class="text-slate-400 italic">
+                    Selecciona un ejercicio para comenzar.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+
+function mostrarProblema(){
+
+    let op = document.getElementById("selector").value;
+    let pantalla = document.getElementById("pantalla");
+
+    let input =
+    "w-full p-4 bg-slate-950 rounded-2xl border border-purple-900/50 mb-4 outline-none";
+
+    let boton =
+    "bg-purple-600 hover:bg-purple-500 w-full py-4 rounded-2xl font-black transition-all duration-300 hover:scale-[1.02]";
+
+    let contenido = "";
+
+    switch(op){
+
+        case "3.1":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.1 Puede votar</h2>
+
+            <input type="number" id="edad" placeholder="Ingresa tu edad" class="${input}">
+
+            <button onclick="ej31()" class="${boton}">
+            VERIFICAR
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.2":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.2 Sueldo semanal</h2>
+
+            <input type="number" id="horas" placeholder="Horas trabajadas" class="${input}">
+            <input type="number" id="pago" placeholder="Pago por hora" class="${input}">
+
+            <button onclick="ej32()" class="${boton}">
+            CALCULAR
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.3":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.3 Regalo ideal</h2>
+
+            <input type="number" id="dinero" placeholder="Dinero disponible" class="${input}">
+
+            <button onclick="ej33()" class="${boton}">
+            DESCUBRIR REGALO
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.4":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.4 Estacionamiento</h2>
+
+            <input type="number" id="horasEst" placeholder="Horas estacionado" class="${input}">
+
+            <button onclick="ej34()" class="${boton}">
+            CALCULAR COBRO
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.5":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.5 Persona menor</h2>
+
+            <input type="text" id="n1" placeholder="Nombre 1" class="${input}">
+            <input type="number" id="e1" placeholder="Edad 1" class="${input}">
+
+            <input type="text" id="n2" placeholder="Nombre 2" class="${input}">
+            <input type="number" id="e2" placeholder="Edad 2" class="${input}">
+
+            <input type="text" id="n3" placeholder="Nombre 3" class="${input}">
+            <input type="number" id="e3" placeholder="Edad 3" class="${input}">
+
+            <button onclick="ej35()" class="${boton}">
+            MOSTRAR MENOR
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.6":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.6 Descuento artículo</h2>
+
+            <input type="number" id="precio" placeholder="Precio del artículo" class="${input}">
+
+            <button onclick="ej36()" class="${boton}">
+            CALCULAR DESCUENTO
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.7":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.7 Becas</h2>
+
+            <input type="number" id="edadBeca" placeholder="Edad" class="${input}">
+            <input type="number" id="promedio" placeholder="Promedio" class="${input}">
+
+            <button onclick="ej37()" class="${boton}">
+            CALCULAR BECA
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.8":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.8 Bono trabajadores</h2>
+
+            <input type="number" id="antiguedad" placeholder="Años de antigüedad" class="${input}">
+            <input type="number" id="sueldo" placeholder="Sueldo" class="${input}">
+
+            <button onclick="ej38()" class="${boton}">
+            CALCULAR BONO
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.9":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.9 Póliza seguros</h2>
+
+            <select id="plan" class="${input}">
+                <option value="A">Cobertura amplia (A)</option>
+                <option value="B">Daños a terceros (B)</option>
+            </select>
+
+            <input type="number" id="edadPoliza" placeholder="Edad" class="${input}">
+
+            <button onclick="ej39()" class="${boton}">
+            CALCULAR PÓLIZA
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.10":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.10 Vacaciones</h2>
+
+            <input type="number" id="presupuesto" placeholder="Dinero disponible" class="${input}">
+
+            <button onclick="ej310()" class="${boton}">
+            VER DESTINO
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.11":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.11 Bono antigüedad</h2>
+
+            <input type="number" id="anios" placeholder="Años trabajados" class="${input}">
+
+            <button onclick="ej311()" class="${boton}">
+            CALCULAR BONO
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.12":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.12 Horas extras</h2>
+
+            <input type="number" id="horasExtra" placeholder="Horas trabajadas" class="${input}">
+            <input type="number" id="pagoExtra" placeholder="Pago por hora" class="${input}">
+
+            <button onclick="ej312()" class="${boton}">
+            CALCULAR SUELDO
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        case "3.13":
+            contenido = `
+            <h2 class="text-3xl font-black text-purple-400 mb-6">3.13 Viaje escolar</h2>
+
+            <input type="number" id="alumnos" placeholder="Cantidad de alumnos" class="${input}">
+
+            <button onclick="ej313()" class="${boton}">
+            CALCULAR COSTO
+            </button>
+
+            <div id="res"></div>
+            `;
+        break;
+
+        default:
+            contenido = `
+            <div class="text-center mt-10">
+                <i class="fas fa-code text-6xl text-purple-500 mb-5"></i>
+
+                <p class="text-slate-400 italic">
+                    Selecciona un problema del menú.
+                </p>
+            </div>
+            `;
+    }
+
+    pantalla.innerHTML = contenido;
+}
+
+function mostrarResultado(texto){
+
+    document.getElementById("res").innerHTML = `
+    <div class="mt-6 bg-purple-600/10 border border-purple-500 rounded-2xl p-6 text-center text-2xl font-bold text-purple-300 animacion">
+        ${texto}
+    </div>
+    `;
+}
+
+function ej31(){
+    let edad = parseInt(document.getElementById("edad").value);
+
+    if(edad >= 18){
+        mostrarResultado("Sí puede votar");
+    }else{
+        mostrarResultado("No puede votar");
+    }
+}
+
+function ej32(){
+
+    let horas = parseFloat(document.getElementById("horas").value);
+    let pago = parseFloat(document.getElementById("pago").value);
+
+    let sueldo = 0;
+
+    if(horas <= 40){
+        sueldo = horas * pago;
+    }else{
+        sueldo = (40 * pago) + ((horas - 40) * pago * 2);
+    }
+
+    mostrarResultado("Sueldo semanal: $" + sueldo.toFixed(2));
+}
+
+function ej33(){
+
+    let dinero = parseFloat(document.getElementById("dinero").value);
+
+    let regalo = "";
+
+    if(dinero <= 10){
+        regalo = "Tarjeta";
+    }else if(dinero <= 100){
+        regalo = "Chocolates";
+    }else if(dinero <= 250){
+        regalo = "Flores";
+    }else{
+        regalo = "Anillo";
+    }
+
+    mostrarResultado("Puede regalar: " + regalo);
+}
+
+function ej34(){
+
+    let horas = parseInt(document.getElementById("horasEst").value);
+
+    let total = 0;
+
+    if(horas <= 2){
+        total = horas * 5;
+    }else if(horas <= 5){
+        total = (2 * 5) + ((horas - 2) * 4);
+    }else if(horas <= 10){
+        total = (2 * 5) + (3 * 4) + ((horas - 5) * 3);
+    }else{
+        total = (2 * 5) + (3 * 4) + (5 * 3) + ((horas - 10) * 2);
+    }
+
+    mostrarResultado("Total a pagar: $" + total);
+}
+
+function ej35(){
+
+    let n1 = document.getElementById("n1").value;
+    let e1 = parseInt(document.getElementById("e1").value);
+
+    let n2 = document.getElementById("n2").value;
+    let e2 = parseInt(document.getElementById("e2").value);
+
+    let n3 = document.getElementById("n3").value;
+    let e3 = parseInt(document.getElementById("e3").value);
+
+    let menor = n1;
+    let edad = e1;
+
+    if(e2 < edad){
+        menor = n2;
+        edad = e2;
+    }
+
+    if(e3 < edad){
+        menor = n3;
+        edad = e3;
+    }
+
+    mostrarResultado("La persona menor es " + menor + " con " + edad + " años");
+}
+
+function ej36(){
+
+    let precio = parseFloat(document.getElementById("precio").value);
+
+    let descuento = 0;
+
+    if(precio >= 200){
+        descuento = precio * 0.15;
+    }else if(precio > 100){
+        descuento = precio * 0.12;
+    }else{
+        descuento = precio * 0.10;
+    }
+
+    let total = precio - descuento;
+
+    mostrarResultado(
+        "Descuento: $" + descuento.toFixed(2) +
+        "<br>Total: $" + total.toFixed(2)
+    );
+}
+
+function ej37(){
+
+    let edad = parseInt(document.getElementById("edadBeca").value);
+    let promedio = parseFloat(document.getElementById("promedio").value);
+
+    let beca = "";
+
+    if(edad > 18){
+
+        if(promedio >= 9){
+            beca = "$2000";
+                }else if(promedio >= 7.5){
+            beca = "$1000";
+        }else if(promedio >= 6){
+            beca = "$500";
+        }else{
+            beca = "Carta de invitación para estudiar más";
+        }
+
+    }else{
+
+        if(promedio >= 9){
+            beca = "$3000";
+        }else if(promedio >= 8){
+            beca = "$2000";
+        }else if(promedio >= 6){
+            beca = "$100";
+        }else{
+            beca = "Carta de invitación para estudiar más";
+        }
+    }
+
+    mostrarResultado("La beca asignada es: " + beca);
+}
+
+function ej38(){
+
+    let antiguedad = parseInt(document.getElementById("antiguedad").value);
+    let sueldo = parseFloat(document.getElementById("sueldo").value);
+
+    let bonoAntiguedad = 0;
+    let bonoSueldo = 0;
+
+    if(antiguedad > 2 && antiguedad < 5){
+        bonoAntiguedad = sueldo * 0.20;
+    }else if(antiguedad >= 5){
+        bonoAntiguedad = sueldo * 0.30;
+    }
+
+    if(sueldo < 1000){
+        bonoSueldo = sueldo * 0.25;
+    }else if(sueldo <= 3500){
+        bonoSueldo = sueldo * 0.15;
+    }else{
+        bonoSueldo = sueldo * 0.10;
+    }
+
+    let bono = Math.max(bonoAntiguedad, bonoSueldo);
+
+    mostrarResultado("El bono asignado es: $" + bono.toFixed(2));
+}
+
+function ej39(){
+
+    let plan = document.getElementById("plan").value;
+    let edad = parseInt(document.getElementById("edadPoliza").value);
+
+    let costo = 0;
+
+    if(plan == "A"){
+        costo = 1200;
+    }else{
+        costo = 950;
+    }
+
+    if(edad < 25){
+        costo += costo * 0.20;
+    }else{
+        costo += costo * 0.10;
+    }
+
+    mostrarResultado("Costo total de la póliza: $" + costo.toFixed(2));
+}
+
+function ej310(){
+
+    let presupuesto = parseFloat(document.getElementById("presupuesto").value);
+
+    let destino = "";
+
+    if(presupuesto >= 50000){
+        destino = "Puede viajar a Europa";
+    }else if(presupuesto >= 20000){
+        destino = "Puede viajar a Cancún";
+    }else if(presupuesto >= 10000){
+        destino = "Puede viajar a Puerto Vallarta";
+    }else{
+        destino = "Puede quedarse en casa";
+    }
+
+    mostrarResultado(destino);
+}
+
+function ej311(){
+
+    let anios = parseInt(document.getElementById("anios").value);
+
+    let bono = 0;
+
+    if(anios == 1){
+        bono = 100;
+    }else if(anios == 2){
+        bono = 200;
+    }else if(anios == 3){
+        bono = 300;
+    }else if(anios == 4){
+        bono = 400;
+    }else if(anios == 5){
+        bono = 500;
+    }else{
+        bono = 1000;
+    }
+
+    mostrarResultado("El bono es de $" + bono);
+}
+
+function ej312(){
+
+    let horas = parseInt(document.getElementById("horasExtra").value);
+    let pago = parseFloat(document.getElementById("pagoExtra").value);
+
+    let sueldo = 40 * pago;
+
+    if(horas > 40){
+
+        let extras = horas - 40;
+
+        if(extras <= 8){
+            sueldo += extras * pago * 2;
+        }else{
+            sueldo += (8 * pago * 2) + ((extras - 8) * pago * 3);
+        }
+    }
+
+    mostrarResultado("Sueldo total: $" + sueldo.toFixed(2));
+}
+
+function ej313(){
+
+    let alumnos = parseInt(document.getElementById("alumnos").value);
+
+    let costo = 0;
+
+    if(alumnos >= 100){
+        costo = 65;
+    }else if(alumnos >= 50){
+        costo = 70;
+    }else if(alumnos >= 30){
+        costo = 95;
+    }else{
+        costo = 4000 / alumnos;
+    }
+
+    let total = costo * alumnos;
+
+    mostrarResultado(
+        "Costo por alumno: $" + costo.toFixed(2) +
+        "<br>Total del viaje: $" + total.toFixed(2)
+    );
+}
+
+</script>
+
+</body>
+</html>

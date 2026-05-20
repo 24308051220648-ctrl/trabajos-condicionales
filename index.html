@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problemas Condicionales | Fatima</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Montserrat', sans-serif;
+            overflow-x:hidden;
+        }
+
+        .bg-gradient-custom{
+            background:
+            radial-gradient(circle at top,
+            #4c1d95 0%,
+            #1e1b4b 35%,
+            #020617 100%);
+        }
+
+        .card-animada{
+            transition:all .5s ease;
+        }
+
+        .card-animada:hover{
+            transform:translateY(-8px);
+        }
+
+        .imagen-efecto{
+            transition:all .5s ease;
+        }
+
+        .imagen-efecto:hover{
+            transform:scale(1.04);
+        }
+
+        .texto-brillo{
+            text-shadow:0 0 15px rgba(168,85,247,.6);
+        }
+
+        .boton-principal{
+            transition:all .3s ease;
+        }
+
+        .boton-principal:hover{
+            transform:scale(1.05);
+            box-shadow:0 0 20px rgba(168,85,247,.6);
+        }
+
+        @keyframes aparecer{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+
+        }
+
+        .animacion{
+            animation:aparecer .8s ease;
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-gradient-custom text-white min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-slate-950/50 backdrop-blur-md shadow-lg border-b border-purple-900/50">
+
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+            <!-- LOGO -->
+            <div class="flex items-center gap-3 animacion">
+
+                <div class="bg-purple-600 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg shadow-purple-700/40">
+
+                    <i class="fas fa-code text-white text-xl"></i>
+
+                </div>
+
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tighter">
+
+                    FATIMA
+                    <span class="text-purple-500">
+                        SAENZ
+                    </span>
+
+                </h1>
+
+            </div>
+
+            <!-- ICONO -->
+            <div class="bg-slate-900 border border-purple-500/40 w-12 h-12 rounded-xl flex items-center justify-center">
+
+                <i class="fas fa-laptop-code text-purple-400 text-xl"></i>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="flex flex-col justify-center items-center py-14 px-6">
+
+        <!-- TARJETA -->
+        <div class="relative group card-animada animacion">
+
+            <!-- EFECTO -->
+            <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-violet-600 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-1000"></div>
+
+            <!-- CONTENEDOR -->
+            <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-purple-500/30 w-[350px] h-[420px] md:w-[520px]">
+
+                <!-- IMAGEN -->
+                <img
+                    src="DASH.jpg"
+                    alt="Imagen principal"
+                    class="imagen-efecto w-full h-full object-cover opacity-90 group-hover:opacity-100 transition duration-500"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- TEXTO -->
+        <div class="mt-12 text-center max-w-3xl animacion">
+
+            <h2 class="texto-brillo text-4xl md:text-5xl font-black text-purple-400">
+
+                Problemas decisiones
+            </h2>
+
+
+            <!-- BOTON -->
+            <div class="mt-10 flex justify-center">
+
+                <a href="pagina3.html"
+                class="boton-principal bg-purple-600 hover:bg-purple-500 px-10 py-5 rounded-2xl font-black text-lg shadow-lg shadow-purple-700/40">
+
+                    <i class="fas fa-play mr-2"></i>
+                    Ingresar al Sistema
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center pb-10 text-purple-300/40 text-sm tracking-widest uppercase">
+
+        Fatima Saenz 
+
+    </footer>
+
+</body>
+
+</html>
